@@ -2,10 +2,10 @@ const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
 require('dotenv').config()
 
-const user = require ('../models/user')
+const User = require ('../models/user')
 
 exports.signup = ( req, res, next) => {
-    bcrypt.hash (req.body.password, process.env.BCRYPT_SALT)
+    bcrypt.hash (req.body.password, parseInt(  process.env.BCRYPT_SALT))
         .then(hash =>{
             const user = new User ({
                 email : req.body.email,
@@ -30,9 +30,9 @@ exports.login = (req, res, next) => {
                     res.status(401).json ({message: 'Paire identifiant/mot de passe incorrecte'})
                 } else {
                     res.status(200).json({
-                        userId: user._Id,
+                        userId: user._id,
                         token : jwt.sign(
-                            {userId: user._Id},
+                            {userId: user._id},
                             process.env.TOKEN_SECRET,
                             {expiresIn: '24h'}
                         )

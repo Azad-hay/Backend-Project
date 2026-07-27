@@ -1,6 +1,6 @@
 const mongoose = require ('mongoose')
 
-const bookSchema = {
+const bookSchema = mongoose.Schema ({
     userId : {type : String, required : true },
     title : { type : String, required : true},
     author :{type : String, required : true},
@@ -14,6 +14,6 @@ const bookSchema = {
         }
     ],
     averageRating : {type : Number, required : true}
-}
+})
 
-module.exports = ('Book', bookSchema)
+module.exports = mongoose.model('Book', bookSchema)

@@ -1,9 +1,14 @@
 
-
+const dns = require('dns');
+dns.setServers(['8.8.8.8', '8.8.4.4']);
 
 const express = require('express');
 const mongoose = require('mongoose');
+const path = require('path')
 require('dotenv').config()
+
+const bookRoutes = require('./routes/book')
+const userRoutes = require('./routes/user')
 
 
 const app = express();
@@ -23,6 +28,10 @@ mongoose.connect(process.env.MONGODB_CONNECT)
   });
   
   app.use(express.json());
+
+  app.use('/api/books', bookRoutes )
+  app.use('/api/auth', userRoutes)
+  app.use('/books', express.static(path.join(__dirname,'image')))
 
 
 
