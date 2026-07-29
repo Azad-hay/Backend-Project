@@ -32,7 +32,6 @@ const validateBook = (req, res, next) => {
             return res.status(400).json({ error: errors })
         }
 
-
         req.body.bookData = {
             title: bookData.title.trim(),
             author: bookData.author.trim(),
