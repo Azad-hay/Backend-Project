@@ -15,18 +15,33 @@ exports.getAllBooks = (req, res, next) => {
 }
 
 exports.createBook = (req, res, next) => {
+ console.log(req.body.book)   
 try {
-    const bookObject = JSON.parse(req.body.book)
-    delete bookObject._id
-    delete bookObject._userId
+    const rawBookObject = JSON.parse(req.body.book)
+    const bookObject = req.body.bookData
     const book = new Book ({
-        ...bookObject,
+        title: bookObject.title,
+        author: bookObject.author,
+        year: bookObject.year,
+        genre: bookObject.genre,
         userId : req.auth.userId,
-        imageUrl : `${req.protocol}://${req.get('host')}/books/${req.file.filename}`
+        imageUrl : `${req.protocol}://${req.get('host')}/books/${req.file.filename}`,
+        ratings : [
+            {
+                userId : req.auth.userId,
+                grade : rawBookObject.ratings[0].grade
+            }
+        ],
+        averageRating : rawBookObject.ratings[0].grade
     })
+    console.log(book)
     book.save()
         .then ( () => res.status(201).json ({ message : 'Livre créé'}))
-        .catch(error => res.status(400).json({error}));
+        .catch(error => {
+            console.log('hello')
+            res.status(400).json({error})
+        
+        });
 } catch (error) {
         res.status(400).json({ error })
 }}
@@ -40,7 +55,7 @@ exports.rateBook = (req, res , next) => {
         const existingRatingIndex = book.ratings.findIndex ( r => r.userId === userId)
         
         if ( existingRatingIndex !== -1) {
-            book.ratings[existingRatingIndex].grade = grade
+            res.status(400).json({error})
         } else {
             book.ratings.push ({userId, grade})
         }
@@ -83,12 +98,11 @@ exports.deleteBook = (req, res, next) => {
 exports.modifyBook = (req, res , next) => {
     try {
         const bookObject = req.file ? {
-            ...JSON.parse(req.body.book),
+            ...req.body.bookData,
             imageUrl : `${req.protocol}://${req.get('host')}/books/${req.file.filename}`
         } : {
-            ...req.body
+            ...req.body.bookData
         }
-        delete bookObject.user_Id
         Book.findOne({_id: req.params.id})
         .then((book) => {
             if (book.userId != req.auth.userId) {

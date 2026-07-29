@@ -6,16 +6,12 @@ const validateBook = (req, res, next) => {
         // Titre
         if (!bookData.title || typeof bookData.title !== 'string' || bookData.title.trim().length === 0) {
             errors.push('Le titre est requis et doit être une chaîne non vide')
-        } else if (bookData.title.length > 150) {
-            errors.push('Le titre ne doit pas dépasser 150 caractères')
-        }
+        } 
 
         // Auteur
         if (!bookData.author || typeof bookData.author !== 'string' || bookData.author.trim().length === 0) {
             errors.push("L'auteur est requis et doit être une chaîne non vide")
-        } else if (bookData.author.length > 100) {
-            errors.push("Le nom de l'auteur ne doit pas dépasser 100 caractères")
-        }
+        } 
 
         // Année
         const currentYear = new Date().getFullYear()
@@ -32,11 +28,12 @@ const validateBook = (req, res, next) => {
         }
 
         if (errors.length > 0) {
+            console.log(errors)
             return res.status(400).json({ error: errors })
         }
 
 
-        req.bookData = {
+        req.body.bookData = {
             title: bookData.title.trim(),
             author: bookData.author.trim(),
             year,
@@ -45,6 +42,7 @@ const validateBook = (req, res, next) => {
 
         next()
     } catch (error) {
+        console.log(error)
         res.status(400).json({ error: 'Corps de requête invalide (JSON malformé)' })
     }
 }
