@@ -8,7 +8,7 @@ module.exports = (req, res, next) => {
     const filename = `${name}${Date.now()}.webp`
 
     sharp(req.file.buffer)
-
+        
         .webp({ quality: 80 })
         .toFile(path.join(__dirname, '..', 'image', filename))
         .then(() => {

@@ -10,7 +10,10 @@ const bookSchema = mongoose.Schema ({
     ratings: [
         {
             userId :{type : String, required : true},
-            grade : {type : Number, required : true},
+            grade : {type : Number, required : true,
+                min: [1, 'La note minimale est de 1'],
+                max: [5, 'La note maximale est de 5']
+            }
         }
     ],
     averageRating : {type : Number, required : true}
