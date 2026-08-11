@@ -38,7 +38,7 @@ exports.createBook = (req, res, next) => {
             .then(() => res.status(201).json({ message: 'Livre créé' }))
             .catch(error => {
                 if (req.file) {
-                    fs.unlink(`books/${req.file.filename}`, () => {})
+                    fs.unlink(`image/${req.file.filename}`, () => {})
                 }
                 res.status(400).json({ error })
             })
@@ -58,7 +58,7 @@ exports.rateBook = (req, res , next) => {
         const existingRatingIndex = book.ratings.findIndex ( r => r.userId === userId)
         
         if ( existingRatingIndex !== -1) {
-            res.status(400).json({error})
+            res.status(400).json({error : 'Vous avez déjà noté ce livre'})
         } else {
             book.ratings.push ({userId, grade})
         }
